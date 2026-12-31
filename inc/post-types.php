@@ -2380,33 +2380,33 @@ function cptui_check_existing_post_type_slugs( $slug_exists = false, $post_type_
 		return $slug_exists;
 	}
 
+	$slug = strtolower( $post_type_slug );
+
 	// Check if CPTUI has already registered this slug.
-	if ( array_key_exists( strtolower( $post_type_slug ), $post_types ) ) {
+	if ( array_key_exists( $slug, array_change_key_case( $post_types, CASE_LOWER ) ) ) {
 		return true;
 	}
 
 	// Check if we're registering a reserved post type slug.
-	if ( in_array( $post_type_slug, cptui_reserved_post_types() ) ) { // phpcs:ignore.
+	if ( in_array( $slug, cptui_reserved_post_types(), true ) ) {
 		return true;
 	}
 
-	// Check if other plugins have registered non-public this same slug.
-	$public = get_post_types(
-		[
-			'_builtin' => false,
-			'public'   => true,
-		]
-	);
+	// Check if any built-in or 3rd-party post type (public or private) already uses this slug.
+	$registered_post_types = get_post_types();
+	if ( in_array( $slug, $registered_post_types, true ) ) {
+		return true;
+	}
 
-	$private = get_post_types(
-		[
-			'_builtin' => false,
-			'public'   => false,
-		]
-	);
+	// Check if CPTUI has already saved a taxonomy with this slug.
+	$taxonomies = cptui_get_taxonomy_data();
+	if ( is_array( $taxonomies ) && array_key_exists( $slug, array_change_key_case( $taxonomies, CASE_LOWER ) ) ) {
+		return true;
+	}
 
-	$registered_post_types = array_merge( $public, $private );
-	if ( in_array( $post_type_slug, $registered_post_types ) ) { // phpcs:ignore.
+	// Check if any built-in or 3rd-party taxonomy (public or private) already uses this slug.
+	$registered_taxonomies = get_taxonomies();
+	if ( in_array( $slug, $registered_taxonomies, true ) ) {
 		return true;
 	}
 
