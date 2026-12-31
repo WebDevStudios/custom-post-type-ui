@@ -282,6 +282,7 @@ function cptui_import_types_taxes_settings( $postdata = [] ) {
 			 */
 			if ( false === ( $success = apply_filters( 'cptui_post_type_import_delete_save', false, $postdata ) ) ) { // phpcs:ignore.
 				$success = delete_option( 'cptui_post_types' );
+				delete_option( 'cptui_inactive_post_types' );
 			}
 		}
 
@@ -331,6 +332,7 @@ function cptui_import_types_taxes_settings( $postdata = [] ) {
 			 */
 			if ( false === ( $success = apply_filters( 'cptui_taxonomy_import_delete_save', false, $postdata ) ) ) { // phpcs:ignore.
 				$success = delete_option( 'cptui_taxonomies' );
+				delete_option( 'cptui_inactive_taxonomies' );
 			}
 		}
 

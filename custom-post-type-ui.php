@@ -297,6 +297,11 @@ function cptui_create_custom_post_types() {
 			if ( ! is_string( $post_type['name'] ) ) {
 				$post_type['name'] = (string) $post_type['name'];
 			}
+
+			if ( ! cptui_is_post_type_active( $post_type['name'] ) ) {
+				continue;
+			}
+
 			/**
 			 * Filters whether or not to skip registration of the current iterated post type.
 			 *
@@ -604,6 +609,11 @@ function cptui_create_custom_taxonomies() {
 			if ( ! is_string( $tax['name'] ) ) {
 				$tax['name'] = (string) $tax['name'];
 			}
+
+			if ( ! cptui_is_taxonomy_active( $tax['name'] ) ) {
+				continue;
+			}
+
 			/**
 			 * Filters whether or not to skip registration of the current iterated taxonomy.
 			 *

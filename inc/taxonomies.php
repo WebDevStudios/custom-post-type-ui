@@ -321,6 +321,32 @@ function cptui_manage_taxonomies() {
 							);
 							echo $ui->get_td_end() . $ui->get_tr_end(); // phpcs:ignore.
 
+							$select = [
+								'options' => [
+									[
+										'attr' => '0',
+										'text' => esc_attr__( 'False', 'custom-post-type-ui' ),
+									],
+									[
+										'attr'    => '1',
+										'text'    => esc_attr__( 'True', 'custom-post-type-ui' ),
+										'default' => 'true',
+									],
+								],
+							];
+
+							$is_active          = isset( $current['name'] ) ? cptui_is_taxonomy_active( $current['name'] ) : true;
+							$select['selected'] = $is_active ? '1' : '0';
+							echo $ui->get_select_input( // phpcs:ignore.
+								[
+									'namearray'  => 'cpt_custom_tax',
+									'name'       => 'active',
+									'labeltext'  => esc_html__( 'Active', 'custom-post-type-ui' ),
+									'aftertext'  => esc_html__( '(Custom Post Type UI default: true) When set to false, settings are retained but the taxonomy will not be registered.', 'custom-post-type-ui' ),
+									'selections' => $select, // phpcs:ignore.
+								]
+							);
+
 							$link_text = ( 'new' === $tab ) ?
 									esc_html__( 'Populate additional labels based on chosen labels', 'custom-post-type-ui' ) :
 									esc_html__( 'Populate missing labels based on chosen labels', 'custom-post-type-ui' );
@@ -1431,7 +1457,10 @@ function cptui_taxonomies_dropdown( $taxonomies = [] ) {
 		$select['options'] = [];
 
 		foreach ( $taxonomies as $tax ) {
-			$text                = ! empty( $tax['label'] ) ? esc_html( $tax['label'] ) : esc_html( $tax['name'] );
+			$text = ! empty( $tax['label'] ) ? esc_html( $tax['label'] ) : esc_html( $tax['name'] );
+			if ( ! cptui_is_taxonomy_active( $tax['name'] ) ) {
+				$text .= ' (' . esc_html__( 'Inactive', 'custom-post-type-ui' ) . ')';
+			}
 			$select['options'][] = [
 				'attr' => $tax['name'],
 				'text' => $text,
@@ -1564,6 +1593,8 @@ function cptui_delete_taxonomy( $data = [] ) {
 		if ( false === ( $success = apply_filters( 'cptui_taxonomy_delete_tax', false, $taxonomies, $data ) ) ) { // phpcs:ignore.
 			$success = update_option( 'cptui_taxonomies', $taxonomies );
 		}
+
+		cptui_set_taxonomy_active( strtolower( $data['name'] ), true );
 	}
 	delete_option( "default_term_{$data['name']}" );
 
@@ -1782,6 +1813,10 @@ function cptui_update_taxonomy( $data = [] ) {
 	 */
 	if ( false === ( $success = apply_filters( 'cptui_taxonomy_update_save', false, $taxonomies, $data ) ) ) { // phpcs:ignore.
 		$success = update_option( 'cptui_taxonomies', $taxonomies );
+	}
+
+	if ( isset( $data['cpt_custom_tax']['active'] ) ) {
+		cptui_set_taxonomy_active( $name, get_disp_boolean( $data['cpt_custom_tax']['active'] ) );
 	}
 
 	/**
