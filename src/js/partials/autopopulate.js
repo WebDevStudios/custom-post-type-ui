@@ -39,14 +39,19 @@
 				Array.from(fields).forEach(field => {
 					let newval = field.getAttribute('data-label');
 					let plurality = field.getAttribute('data-plurality');
-					if (typeof newval !== 'undefined') {
-						// "slug" is our placeholder from the labels.
-						if ('plural' === plurality) {
-							newval = newval.replace(/item/gi, plural);
+					if (typeof newval === 'string') {
+						// Check for explicit secondary placeholders first so translations can override plurality.
+						if (/\{\{(singular|plural)\}\}/i.test(newval)) {
+							newval = newval.replace(/\{\{(singular|plural)\}\}/gi, (match, type) => {
+								return 'plural' === type.toLowerCase() ? plural : singular;
+							});
+						} else if ('plural' === plurality) {
+							// "item" is our placeholder from the labels.
+							newval = newval.replace(/item/gi, () => plural);
 						} else {
 							// using an else statement because we do not
 							// want to mutate the original string by default.
-							newval = newval.replace(/item/gi, singular);
+							newval = newval.replace(/item/gi, () => singular);
 						}
 						if (field.value === '') {
 							field.value = newval;
