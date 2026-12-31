@@ -500,7 +500,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'All Items', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Used as tab text when showing all terms for hierarchical taxonomy while editing post.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'All %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -516,7 +516,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Edit Item', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Used at the top of the term editor screen for an existing taxonomy term.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Edit %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -532,7 +532,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'View Item', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Used in the admin bar when viewing editor screen for an existing taxonomy term.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'View %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -548,7 +548,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Update Item Name', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Update %s name', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -564,7 +564,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Add New Item', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Used at the top of the term editor screen and button text for a new taxonomy term.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Add new %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -580,7 +580,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'New Item Name', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'New %s name', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -596,7 +596,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Parent Item', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Parent %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -612,7 +612,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Parent Item Colon', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Parent %s:', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -628,7 +628,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Search Items', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Search %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -644,7 +644,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Popular Items', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Popular %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -660,7 +660,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Separate Items with Commas', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Separate %s with commas', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -676,7 +676,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Add or Remove Items', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Custom taxonomy label. Used in the admin menu for displaying taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Add or remove %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -692,7 +692,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Choose From Most Used', 'custom-post-type-ui' ),
 									'helptext'  => esc_attr__( 'The text displayed via clicking ‘Choose from the most used items’ in the taxonomy meta box when no items are available.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Choose from the most used %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -708,7 +708,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Not found', 'custom-post-type-ui' ),
 									'helptext'  => esc_html__( 'Used when indicating that there are no terms in the given taxonomy within the meta box and taxonomy list table.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'No %s found', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -724,7 +724,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'No terms', 'custom-post-type-ui' ),
 									'helptext'  => esc_attr__( 'Used when indicating that there are no terms in the given taxonomy associated with an object.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'No %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -741,7 +741,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Filter by Category', 'custom-post-type-ui' ),
 									'helptext'  => esc_attr__( 'This label is only used for hierarchical taxonomies.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Filter by %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],
@@ -757,7 +757,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Items List Navigation', 'custom-post-type-ui' ),
 									'helptext'  => esc_attr__( 'Screen reader text for the pagination heading on the term listing screen.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( '%s list navigation', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -773,7 +773,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Items List', 'custom-post-type-ui' ),
 									'helptext'  => esc_attr__( 'Screen reader text for the items list heading on the term listing screen.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( '%s list', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -789,7 +789,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Back to Items', 'custom-post-type-ui' ),
 									'helptext'  => esc_attr__( 'The text displayed after a term has been updated for a link back to main index.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( 'Back to %s', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'plural',
 									],
@@ -870,7 +870,7 @@ function cptui_manage_taxonomies() {
 									'labeltext' => esc_html__( 'Template name', 'custom-post-type-ui' ),
 									'helptext'  => esc_attr__( 'Use by the site editor to display on the templates/add new template screens.', 'custom-post-type-ui' ),
 									'data'      => [
-										/* translators: Used for autofill */
+										/* translators: Used for autofill. %s is replaced using the default plurality. You may use {{singular}} or {{plural}} instead of %s to specify a form. */
 										'label'     => sprintf( esc_attr__( '%s Archives', 'custom-post-type-ui' ), 'item' ),
 										'plurality' => 'singular',
 									],

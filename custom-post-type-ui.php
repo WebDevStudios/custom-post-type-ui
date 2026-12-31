@@ -419,7 +419,12 @@ function cptui_register_single_post_type( array $post_type = [] ) {
 		} elseif ( empty( $label ) && in_array( $key, $preserved, true ) ) {
 			$singular_or_plural = ( in_array( $key, array_keys( $preserved_labels['post_types']['plural'] ) ) ) ? 'plural' : 'singular'; // phpcs:ignore.
 			$label_plurality    = ( 'plural' === $singular_or_plural ) ? $post_type['label'] : $post_type['singular_label'];
-			$labels[ $key ]     = sprintf( $preserved_labels['post_types'][ $singular_or_plural ][ $key ], $label_plurality );
+			$labels[ $key ]     = cptui_format_preserved_label(
+				$preserved_labels['post_types'][ $singular_or_plural ][ $key ],
+				$post_type['singular_label'],
+				$post_type['label'],
+				$label_plurality
+			);
 		}
 	}
 
@@ -676,7 +681,12 @@ function cptui_register_single_taxonomy( array $taxonomy = [] ) {
 		} elseif ( in_array( $key, $preserved, true ) ) {
 			$singular_or_plural = ( in_array( $key, array_keys( $preserved_labels['taxonomies']['plural'] ) ) ) ? 'plural' : 'singular'; // phpcs:ignore.
 			$label_plurality    = ( 'plural' === $singular_or_plural ) ? $taxonomy['label'] : $taxonomy['singular_label'];
-			$labels[ $key ]     = sprintf( $preserved_labels['taxonomies'][ $singular_or_plural ][ $key ], $label_plurality );
+			$labels[ $key ]     = cptui_format_preserved_label(
+				$preserved_labels['taxonomies'][ $singular_or_plural ][ $key ],
+				$taxonomy['singular_label'],
+				$taxonomy['label'],
+				$label_plurality
+			);
 		}
 	}
 
@@ -1172,6 +1182,35 @@ function cptui_get_preserved_labels() {
 	];
 }
 
+
+/**
+ * Format a preserved label template using secondary or default placeholders.
+ *
+ * Supports {{singular}} and {{plural}} placeholders when translations override
+ * default plurality, falling back to sprintf() with the default label.
+ *
+ * @since 1.19.4
+ *
+ * @param string $template       Translated label template.
+ * @param string $singular       Singular content label.
+ * @param string $plural         Plural content label.
+ * @param string $fallback_label Default label for sprintf() fallback.
+ * @return string
+ */
+function cptui_format_preserved_label( $template, $singular, $plural, $fallback_label ) {
+	if ( false !== stripos( $template, '{{singular}}' ) || false !== stripos( $template, '{{plural}}' ) ) {
+		$replaced = preg_replace_callback(
+			'/\{\{(singular|plural)\}\}/i',
+			function ( $matches ) use ( $singular, $plural ) {
+				return ( 'plural' === strtolower( $matches[1] ) ) ? $plural : $singular;
+			},
+			$template
+		);
+		return is_string( $replaced ) ? $replaced : $template;
+	}
+
+	return sprintf( $template, $fallback_label );
+}
 
 /**
  * Add "Back to top" button on admin pages.
