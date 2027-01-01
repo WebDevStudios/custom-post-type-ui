@@ -2004,22 +2004,40 @@ function cptui_check_existing_taxonomy_slugs( $slug_exists = false, $taxonomy_sl
 		return true;
 	}
 
-	// Check if CPTUI has already saved a post type with this slug.
-	$post_types = cptui_get_post_type_data();
-	if ( is_array( $post_types ) && array_key_exists( $slug, array_change_key_case( $post_types, CASE_LOWER ) ) ) {
-		return true;
-	}
-
-	// Check if any built-in or 3rd-party post type (public or private) already uses this slug.
-	$registered_post_types = get_post_types();
-	if ( in_array( $slug, $registered_post_types, true ) ) {
-		return true;
-	}
-
 	// If we're this far, it's false.
 	return $slug_exists;
 }
 add_filter( 'cptui_taxonomy_slug_exists', 'cptui_check_existing_taxonomy_slugs', 10, 3 );
+
+/**
+ * Check a proposed post type slug against saved and registered taxonomy slugs.
+ *
+ * @param bool   $slug_exists Whether a conflict was already found.
+ * @param string $slug        Proposed slug.
+ * @return bool
+ */
+function cptui_check_taxonomy_slug_for_post_type( $slug_exists, $slug ) {
+	if ( $slug_exists ) {
+		return $slug_exists;
+	}
+
+	$slug = strtolower( $slug );
+
+	// Check if CPTUI has already saved a taxonomy with this slug.
+	$taxonomies = cptui_get_taxonomy_data();
+	if ( is_array( $taxonomies ) && array_key_exists( $slug, array_change_key_case( $taxonomies, CASE_LOWER ) ) ) {
+		return true;
+	}
+
+	// Check if any built-in or 3rd-party taxonomy (public or private) already uses this slug.
+	$registered_taxonomies = get_taxonomies();
+	if ( in_array( $slug, $registered_taxonomies, true ) ) {
+		return true;
+	}
+
+	return $slug_exists;
+}
+add_filter( 'cptui_post_type_slug_exists', 'cptui_check_taxonomy_slug_for_post_type', 10, 2 );
 
 /**
  * Handle the save and deletion of taxonomy data.
