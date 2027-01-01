@@ -1986,32 +1986,21 @@ function cptui_check_existing_taxonomy_slugs( $slug_exists = false, $taxonomy_sl
 		return $slug_exists;
 	}
 
+	$slug = strtolower( $taxonomy_slug );
+
 	// Check if CPTUI has already registered this slug.
-	if ( array_key_exists( strtolower( $taxonomy_slug ), $taxonomies ) ) { // phpcs:ignore.
+	if ( array_key_exists( $slug, array_change_key_case( $taxonomies, CASE_LOWER ) ) ) {
 		return true;
 	}
 
-	// Check if we're registering a reserved post type slug.
-	if ( in_array( $taxonomy_slug, cptui_reserved_taxonomies() ) ) {  // phpcs:ignore.
+	// Check if we're registering a reserved taxonomy slug.
+	if ( in_array( $slug, cptui_reserved_taxonomies(), true ) ) {
 		return true;
 	}
 
-	// Check if other plugins have registered this same slug.
-	$public  = get_taxonomies(
-		[
-			'_builtin' => false,
-			'public'   => true,
-		]
-	);
-	$private = get_taxonomies(
-		[
-			'_builtin' => false,
-			'public'   => false,
-		]
-	);
-
-	$registered_taxonomies = array_merge( $public, $private );
-	if ( in_array( $taxonomy_slug, $registered_taxonomies, true ) ) {
+	// Check if any built-in or 3rd-party taxonomy (public or private) already uses this slug.
+	$registered_taxonomies = get_taxonomies();
+	if ( in_array( $slug, $registered_taxonomies, true ) ) {
 		return true;
 	}
 
@@ -2019,6 +2008,36 @@ function cptui_check_existing_taxonomy_slugs( $slug_exists = false, $taxonomy_sl
 	return $slug_exists;
 }
 add_filter( 'cptui_taxonomy_slug_exists', 'cptui_check_existing_taxonomy_slugs', 10, 3 );
+
+/**
+ * Check a proposed post type slug against saved and registered taxonomy slugs.
+ *
+ * @param bool   $slug_exists Whether a conflict was already found.
+ * @param string $slug        Proposed slug.
+ * @return bool
+ */
+function cptui_check_taxonomy_slug_for_post_type( $slug_exists, $slug ) {
+	if ( $slug_exists ) {
+		return $slug_exists;
+	}
+
+	$slug = strtolower( $slug );
+
+	// Check if CPTUI has already saved a taxonomy with this slug.
+	$taxonomies = cptui_get_taxonomy_data();
+	if ( is_array( $taxonomies ) && array_key_exists( $slug, array_change_key_case( $taxonomies, CASE_LOWER ) ) ) {
+		return true;
+	}
+
+	// Check if any built-in or 3rd-party taxonomy (public or private) already uses this slug.
+	$registered_taxonomies = get_taxonomies();
+	if ( in_array( $slug, $registered_taxonomies, true ) ) {
+		return true;
+	}
+
+	return $slug_exists;
+}
+add_filter( 'cptui_post_type_slug_exists', 'cptui_check_taxonomy_slug_for_post_type', 10, 2 );
 
 /**
  * Handle the save and deletion of taxonomy data.
