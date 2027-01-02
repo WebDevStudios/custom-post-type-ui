@@ -104,11 +104,11 @@ class CPTUI_Import_JSON extends WP_CLI_Command {
 		$this->type = $assoc_args['type'];
 
 		if ( 'post_type' === $this->type ) {
-			$content = cptui_get_post_type_data();
+			$content = cptui_export_with_status( cptui_get_post_type_data(), false );
 		}
 
 		if ( 'taxonomy' === $this->type ) {
-			$content = cptui_get_taxonomy_data();
+			$content = cptui_export_with_status( cptui_get_taxonomy_data(), true );
 		}
 
 		$content = wp_json_encode( $content );

@@ -283,6 +283,152 @@ function cptui_get_taxonomy_data() {
 }
 
 /**
+ * Retrieve the list of inactive CPTUI post type slugs.
+ *
+ * Stored in a separate option so existing post type configurations are untouched
+ * and all post types remain active by default when the option is absent.
+ *
+ * @since 1.20.0
+ *
+ * @return array Inactive post type slugs.
+ */
+function cptui_get_inactive_post_types() {
+	$inactive = get_option( 'cptui_inactive_post_types', [] );
+	if ( ! is_array( $inactive ) ) {
+		return [];
+	}
+
+	return array_values( array_unique( array_filter( $inactive, 'is_string' ) ) );
+}
+
+/**
+ * Retrieve the list of inactive CPTUI taxonomy slugs.
+ *
+ * Stored in a separate option so existing taxonomy configurations are untouched
+ * and all taxonomies remain active by default when the option is absent.
+ *
+ * @since 1.20.0
+ *
+ * @return array Inactive taxonomy slugs.
+ */
+function cptui_get_inactive_taxonomies() {
+	$inactive = get_option( 'cptui_inactive_taxonomies', [] );
+	if ( ! is_array( $inactive ) ) {
+		return [];
+	}
+
+	return array_values( array_unique( array_filter( $inactive, 'is_string' ) ) );
+}
+
+/**
+ * Check whether a CPTUI post type is marked as active.
+ *
+ * @since 1.20.0
+ *
+ * @param string $slug Post type slug.
+ * @return bool True if active, false if inactive.
+ */
+function cptui_is_post_type_active( $slug ) {
+	$slug = strtolower( (string) $slug );
+	if ( '' === $slug ) {
+		return false;
+	}
+
+	return ! in_array( $slug, cptui_get_inactive_post_types(), true );
+}
+
+/**
+ * Check whether a CPTUI taxonomy is marked as active.
+ *
+ * @since 1.20.0
+ *
+ * @param string $slug Taxonomy slug.
+ * @return bool True if active, false if inactive.
+ */
+function cptui_is_taxonomy_active( $slug ) {
+	$slug = strtolower( (string) $slug );
+	if ( '' === $slug ) {
+		return false;
+	}
+
+	return ! in_array( $slug, cptui_get_inactive_taxonomies(), true );
+}
+
+/**
+ * Set the active status for a CPTUI post type.
+ *
+ * @since 1.20.0
+ *
+ * @param string $slug   Post type slug.
+ * @param bool   $active Whether the post type should be active.
+ * @return bool True on success or no-op, false if updating the option failed.
+ */
+function cptui_set_post_type_active( $slug, $active ) {
+	$slug = strtolower( (string) $slug );
+	if ( '' === $slug ) {
+		return false;
+	}
+
+	$inactive = cptui_get_inactive_post_types();
+	$exists   = in_array( $slug, $inactive, true );
+
+	if ( $active ) {
+		if ( ! $exists ) {
+			return true;
+		}
+		$inactive = array_values( array_diff( $inactive, [ $slug ] ) );
+		if ( empty( $inactive ) ) {
+			return delete_option( 'cptui_inactive_post_types' );
+		}
+		return update_option( 'cptui_inactive_post_types', $inactive );
+	}
+
+	if ( $exists ) {
+		return true;
+	}
+
+	$inactive[] = $slug;
+	return update_option( 'cptui_inactive_post_types', $inactive );
+}
+
+/**
+ * Set the active status for a CPTUI taxonomy.
+ *
+ * @since 1.20.0
+ *
+ * @param string $slug   Taxonomy slug.
+ * @param bool   $active Whether the taxonomy should be active.
+ * @return bool True on success or no-op, false if updating the option failed.
+ */
+function cptui_set_taxonomy_active( $slug, $active ) {
+	$slug = strtolower( (string) $slug );
+	if ( '' === $slug ) {
+		return false;
+	}
+
+	$inactive = cptui_get_inactive_taxonomies();
+	$exists   = in_array( $slug, $inactive, true );
+
+	if ( $active ) {
+		if ( ! $exists ) {
+			return true;
+		}
+		$inactive = array_values( array_diff( $inactive, [ $slug ] ) );
+		if ( empty( $inactive ) ) {
+			return delete_option( 'cptui_inactive_taxonomies' );
+		}
+		return update_option( 'cptui_inactive_taxonomies', $inactive );
+	}
+
+	if ( $exists ) {
+		return true;
+	}
+
+	$inactive[] = $slug;
+	return update_option( 'cptui_inactive_taxonomies', $inactive );
+}
+
+/**
  * Checks if a post type is already registered.
  *
  * @since 1.3.0
@@ -1108,6 +1254,10 @@ function cptui_published_post_format_fix( $post_types ) {
 	}
 
 	foreach ( $post_types as $type ) {
+		if ( empty( $type['name'] ) || ! cptui_is_post_type_active( $type['name'] ) ) {
+			continue;
+		}
+
 		if ( ! is_array( $type['supports'] ) ) {
 			continue;
 		}
@@ -1150,6 +1300,9 @@ function cptui_post_thumbnail_theme_support() {
 
 	$supported = [];
 	foreach ( $post_types as $post_type ) {
+		if ( empty( $post_type['name'] ) || ! cptui_is_post_type_active( $post_type['name'] ) ) {
+			continue;
+		}
 		if ( empty( $post_type['supports'] ) ) {
 			continue;
 		}

@@ -151,7 +151,8 @@ function cptui_listings() {
 								<?php
 								printf(
 									'<a href="%s">%s</a><br/>
-									<a href="%s">%s</a><br/>',
+									<a href="%s">%s</a><br/>
+									<span class="cptui-status"><strong>%s:</strong> %s</span><br/>',
 									esc_attr( $post_type_link_url ),
 									sprintf(
 										/* translators: %s: Post type slug */
@@ -160,7 +161,9 @@ function cptui_listings() {
 										esc_html( $post_type )
 									),
 									esc_attr( admin_url( 'admin.php?page=cptui_tools&action=get_code#' . $post_type ) ),
-									esc_html__( 'Get code', 'custom-post-type-ui' )
+									esc_html__( 'Get code', 'custom-post-type-ui' ),
+									esc_html__( 'Status', 'custom-post-type-ui' ),
+									cptui_is_post_type_active( $post_type ) ? esc_html__( 'Active', 'custom-post-type-ui' ) : esc_html__( 'Inactive', 'custom-post-type-ui' )
 								);
 
 								if ( $archive ) {
@@ -350,7 +353,7 @@ function cptui_listings() {
 									// In case they are not associated from the post type settings.
 									if ( empty( $object_types['object_types'] ) ) {
 										$types                        = get_taxonomy( $taxonomy );
-										$object_types['object_types'] = $types->object_type;
+										$object_types['object_types'] = is_object( $types ) ? $types->object_type : [];
 									}
 								}
 							}
@@ -365,7 +368,8 @@ function cptui_listings() {
 									<?php
 									printf(
 										'<a href="%s">%s</a><br/>
-										<a href="%s">%s</a>',
+										<a href="%s">%s</a><br/>
+										<span class="cptui-status"><strong>%s:</strong> %s</span>',
 										esc_attr( $taxonomy_link_url ),
 										sprintf(
 											/* translators: %s: Taxonomy slug */
@@ -374,7 +378,9 @@ function cptui_listings() {
 											esc_html( $taxonomy )
 										),
 										esc_attr( admin_url( 'admin.php?page=cptui_tools&action=get_code#' . $taxonomy ) ),
-										esc_html__( 'Get code', 'custom-post-type-ui' )
+										esc_html__( 'Get code', 'custom-post-type-ui' ),
+										esc_html__( 'Status', 'custom-post-type-ui' ),
+										cptui_is_taxonomy_active( $taxonomy ) ? esc_html__( 'Active', 'custom-post-type-ui' ) : esc_html__( 'Inactive', 'custom-post-type-ui' )
 									);
 									?>
 								</td>

@@ -316,6 +316,32 @@ function cptui_manage_post_types() {
 							]
 						);
 
+						$select = [
+							'options' => [
+								[
+									'attr' => '0',
+									'text' => esc_attr__( 'False', 'custom-post-type-ui' ),
+								],
+								[
+									'attr'    => '1',
+									'text'    => esc_attr__( 'True', 'custom-post-type-ui' ),
+									'default' => 'true',
+								],
+							],
+						];
+
+						$is_active          = isset( $current['name'] ) ? cptui_is_post_type_active( $current['name'] ) : true;
+						$select['selected'] = $is_active ? '1' : '0';
+						echo $ui->get_select_input( // phpcs:ignore.
+							[
+								'namearray'  => 'cpt_custom_post_type',
+								'name'       => 'active',
+								'labeltext'  => esc_html__( 'Active', 'custom-post-type-ui' ),
+								'aftertext'  => esc_html__( '(Custom Post Type UI default: true) When set to false, settings are retained but the post type will not be registered.', 'custom-post-type-ui' ),
+								'selections' => $select, // phpcs:ignore.
+							]
+						);
+
 							$link_text = ( 'new' === $tab ) ?
 								esc_html__( 'Populate additional labels based on chosen labels', 'custom-post-type-ui' ) :
 								esc_html__( 'Populate missing labels based on chosen labels', 'custom-post-type-ui' );
@@ -1875,7 +1901,10 @@ function cptui_post_types_dropdown( $post_types = [] ) {
 		$select['options'] = [];
 
 		foreach ( $post_types as $type ) {
-			$text                = ! empty( $type['label'] ) ? esc_html( $type['label'] ) : esc_html( $type['name'] );
+			$text = ! empty( $type['label'] ) ? esc_html( $type['label'] ) : esc_html( $type['name'] );
+			if ( ! cptui_is_post_type_active( $type['name'] ) ) {
+				$text .= ' (' . esc_html__( 'Inactive', 'custom-post-type-ui' ) . ')';
+			}
 			$select['options'][] = [
 				'attr' => esc_html( $type['name'] ),
 				'text' => $text,
@@ -2008,6 +2037,8 @@ function cptui_delete_post_type( $data = [] ) {
 		if ( false === ( $success = apply_filters( 'cptui_post_type_delete_type', false, $post_types, $data ) ) ) { // phpcs:ignore.
 			$success = update_option( 'cptui_post_types', $post_types );
 		}
+
+		cptui_set_post_type_active( strtolower( $data['name'] ), true );
 	}
 
 	/**
@@ -2256,6 +2287,10 @@ function cptui_update_post_type( $data = [] ) {
 	 */
 	if ( false === ( $success = apply_filters( 'cptui_post_type_update_save', false, $post_types, $data ) ) ) { // phpcs:ignore.
 		$success = update_option( 'cptui_post_types', $post_types );
+	}
+
+	if ( isset( $data['cpt_custom_post_type']['active'] ) ) {
+		cptui_set_post_type_active( $name, get_disp_boolean( $data['cpt_custom_post_type']['active'] ) );
 	}
 
 	/**
