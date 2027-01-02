@@ -210,6 +210,54 @@ function cptui_tools() {
 }
 
 /**
+ * Include registration status only in the transferable settings.
+ *
+ * @since 1.20.0
+ *
+ * @param array $settings Saved definitions.
+ * @param bool  $taxonomy Whether these are taxonomies.
+ * @return array
+ */
+function cptui_export_with_status( $settings, $taxonomy ) {
+	foreach ( $settings as $slug => $definition ) {
+		$settings[ $slug ]['active'] = $taxonomy ? cptui_is_taxonomy_active( $slug ) : cptui_is_post_type_active( $slug );
+	}
+	return $settings;
+}
+
+/**
+ * Keep activation separate from the definitions, including for legacy exports without a flag.
+ *
+ * @since 1.20.0
+ *
+ * @param array $settings Imported definitions.
+ * @param bool  $taxonomy Whether these are taxonomies.
+ * @return bool
+ */
+function cptui_save_imported_settings( $settings, $taxonomy ) {
+	$statuses = [];
+	foreach ( $settings as $slug => $definition ) {
+		if ( isset( $definition['active'] ) && is_bool( $definition['active'] ) ) {
+			$statuses[ $slug ] = $definition['active'];
+			unset( $settings[ $slug ]['active'] );
+		}
+	}
+
+	$option = $taxonomy ? 'cptui_taxonomies' : 'cptui_post_types';
+	if ( ! update_option( $option, $settings ) ) {
+		return false;
+	}
+
+	foreach ( $statuses as $slug => $active ) {
+		$saved = $taxonomy ? cptui_set_taxonomy_active( $slug, $active ) : cptui_set_post_type_active( $slug, $active );
+		if ( ! $saved ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
  * Import the posted JSON data from a separate export.
  *
  * @since 1.0.0
@@ -303,7 +351,7 @@ function cptui_import_types_taxes_settings( $postdata = [] ) {
 			 * @param array $postdata Post type data.
 			 */
 			if ( false === ( $success = apply_filters( 'cptui_post_type_import_update_save', false, $postdata ) ) ) { // phpcs:ignore.
-				$success = update_option( 'cptui_post_types', $settings );
+				$success = cptui_save_imported_settings( $settings, false );
 			}
 		}
 		// Used to help flush rewrite rules on init.
@@ -352,7 +400,7 @@ function cptui_import_types_taxes_settings( $postdata = [] ) {
 			 * @param array $postdata Taxonomy data.
 			 */
 			if ( false === ( $success = apply_filters( 'cptui_taxonomy_import_update_save', false, $postdata ) ) ) { // phpcs:ignore.
-				$success = update_option( 'cptui_taxonomies', $settings );
+				$success = cptui_save_imported_settings( $settings, true );
 			}
 		}
 		// Used to help flush rewrite rules on init.
@@ -412,7 +460,7 @@ function cptui_render_posttypes_taxonomies_section() {
 				<td class="outer">
 					<h2><label for="cptui_post_export"><?php esc_html_e( 'Export Post Types settings', 'custom-post-type-ui' ); ?></label></h2>
 					<?php
-					$cptui_post_types = cptui_get_post_type_data();
+					$cptui_post_types = cptui_export_with_status( cptui_get_post_type_data(), false );
 					if ( ! empty( $cptui_post_types ) ) {
 						foreach ( $cptui_post_types as $type => $values ) {
 							if ( ! empty( $values['description'] ) ) {
@@ -456,7 +504,7 @@ function cptui_render_posttypes_taxonomies_section() {
 				<td class="outer">
 					<h2><label for="cptui_tax_export"><?php esc_html_e( 'Export Taxonomies settings', 'custom-post-type-ui' ); ?></label></h2>
 					<?php
-					$cptui_taxonomies = cptui_get_taxonomy_data();
+					$cptui_taxonomies = cptui_export_with_status( cptui_get_taxonomy_data(), true );
 					if ( ! empty( $cptui_taxonomies ) ) {
 						foreach ( $cptui_taxonomies as $tax => $values ) {
 							if ( ! empty( $values['description'] ) ) {
